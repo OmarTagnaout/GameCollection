@@ -1,0 +1,26 @@
+[
+    {
+      "username": "omar",
+      "name": "Omar Tagnaout",
+      "password": "1234",
+      "copies": [
+        { "id_game": 1, "status": "fine", "format": "Digital" },
+        { "id_game": 3, "status": "damaged", "format": "Físico" },
+        { "id_game": 4, "status": "fine", "format": "Digital" },
+        { "id_game": 6, "status": "fine", "format": "Físico" },
+        { "id_game": 6, "status": "fine", "format": "Digital" }
+      ]
+    },
+    {
+      "username": "francisco",
+      "name": "Francisco Rojo",
+      "password": "5678",
+      "copies": [
+        { "id_game": 2, "status": "fine", "format": "Digital" },
+        { "id_game": 3, "status": "fine", "format": "Digital" },
+        { "id_game": 5, "status": "fine", "format": "Físico" },
+        { "id_game": 7, "status": "lost", "format": "Físico" },
+        { "id_game": 7, "status": "fine", "format": "Digital" }
+      ]
+    }
+  ]
