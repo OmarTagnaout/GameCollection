@@ -1,0 +1,65 @@
+[
+    {
+      "id": 1,
+      "title": "Clair Obscur: Expedition 33",
+      "genre": "RPG por turnos",
+      "year": 2025,
+      "developer": "Sandfall Interactive",
+      "description": "RPG por turnos con elementos en tiempo real, ambientado en un mundo inspirado en la Francia de la Belle Époque. Una expedición intenta detener a la Pintora antes de que borre a toda una generación cada año.",
+      "image": "https://store-images.s-microsoft.com/image/apps.55260.14322280443288156.27788484-2760-47f7-be0d-dd693682e016.c7b2322a-d6b0-4051-a58b-d0b11aa37b20"
+    },
+    {
+      "id": 2,
+      "title": "Hollow Knight: Silksong",
+      "genre": "Metroidvania",
+      "year": 2025,
+      "developer": "Team Cherry",
+      "description": "Hornet asciende por el reino de Pharloom en una aventura de acción y plataformas con un mapa interconectado.",
+      "image": "https://image.api.playstation.com/vulcan/ap/rnd/202508/2503/d975a2a2d80276d9891d8d3430fb8ec7ed2e4ad807707e76.png"
+    },
+    {
+      "id": 3,
+      "title": "Hades II",
+      "genre": "Roguelike de acción",
+      "year": 2025,
+      "developer": "Supergiant Games",
+      "description": "Melinoë, princesa del Inframundo, lucha en cada partida para derrotar al Titán del Tiempo, Cronos.",
+      "image": "https://i.3djuegos.com/juegos/18874/hades_2/fotos/ficha/hades_2-5774607.webp"
+    },
+    {
+      "id": 4,
+      "title": "Split Fiction",
+      "genre": "Aventura cooperativa",
+      "year": 2025,
+      "developer": "Hazelight Studios",
+      "description": "Aventura cooperativa para dos jugadores en la que dos escritoras quedan atrapadas en sus propias historias de ciencia ficción y fantasía.",
+      "image": "https://cdn.displate.com/artwork/857x1200/2025-07-08/c7ee1558-2fc7-414c-b9a0-0e43f643e134.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Kingdom Come: Deliverance II",
+      "genre": "RPG de mundo abierto",
+      "year": 2025,
+      "developer": "Warhorse Studios",
+      "description": "Continuación de la historia de Henry en la Bohemia del siglo XV, con combate realista y un mundo abierto histórico.",
+      "image": "https://images.g2a.com/323x433/1x1x1/kingdom-come-deliverance-ii-p10000505220/50aa0b6621424ac6b3345c68"
+    },
+    {
+      "id": 6,
+      "title": "Elden Ring",
+      "genre": "RPG de acción",
+      "year": 2022,
+      "developer": "FromSoftware",
+      "description": "Mundo abierto creado por FromSoftware y George R. R. Martin. Explora las Tierras Intermedias y conviértete en el Señor del Círculo.",
+      "image": "https://i.redd.it/va1x3q6gtev81.png"
+    },
+    {
+      "id": 7,
+      "title": "Baldur's Gate 3",
+      "genre": "RPG",
+      "year": 2023,
+      "developer": "Larian Studios",
+      "description": "RPG por turnos basado en las reglas de Dungeons & Dragons, con campaña cooperativa y decisiones que cambian la historia.",
+      "image": "https://i.redd.it/kukkaczhsccb1.jpg"
+    }
+  ]
