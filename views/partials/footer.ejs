@@ -1,0 +1,22 @@
+<!-- Pie de página común -->
+<footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-inner-col">
+        <h4>GameCollection</h4>
+        <p>Gestiona tu colección de videojuegos, sea cual sea su formato.</p>
+      </div>
+      <div class="footer-inner-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <% if (session && session.logged) { %>
+            <li><a href="/coleccion">Mi colección</a></li>
+          <% } else { %>
+            <li><a href="/login">Iniciar sesión</a></li>
+          <% } %>
+          <li><a href="/contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 GameCollection · Proyecto académico CESUR</p>
+  </footer>

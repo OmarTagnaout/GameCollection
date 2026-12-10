@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= game.title %> | GameCollection</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="contenido">
+    <!-- Ficha pública del juego: estudio, título, género y año, y descripción -->
+    <section class="copia">
+      <figure class="copia-cover">
+        <img src="<%= game.image %>" alt="Portada de <%= game.title %>">
+        <figcaption class="label">Ref. <%= String(game.id).padStart(3, '0') %></figcaption>
+      </figure>
+
+      <div class="copia-info">
+        <p class="label"><%= game.developer %></p>
+        <h1><%= game.title %></h1>
+        <ul class="copia-tags"><li><%= game.genre %></li><li><%= game.year %></li></ul>
+        <p class="copia-desc"><%= game.description %></p>
+
+        <!-- Los botones cambian según haya sesión y el usuario tenga copias o no -->
+        <div class="copia-acciones">
+          <% if (!session.logged) { %>
+            <a class="btn" href="/login">Inicia sesión para ver tus copias</a>
+          <% } else if (tieneCopias) { %>
+            <a class="btn" href="/copia/<%= game.id %>">Ver mis copias</a>
+          <% } %>
+          <a class="btn btn-secondary" href="/">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+</html>

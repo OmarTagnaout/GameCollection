@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi colección | GameCollection</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="contenido">
+    <!-- Total de copias de este usuario (suma las copias de cada juego) -->
+    <% const totalCopias = coleccion.reduce((total, game) => total + game.copies.length, 0) %>
+
+    <section class="games" aria-labelledby="mi-coleccion">
+      <p class="label"><%= coleccion.length %> juegos · <%= totalCopias %> copias</p>
+      <h1 id="mi-coleccion">Colección de <%= session.name %></h1>
+
+      <!-- Si el usuario no tiene copias, lo indicamos -->
+      <% if (coleccion.length === 0) { %>
+        <p class="games-note">Todavía no tienes copias en tu colección.</p>
+      <% } else { %>
+        <ul class="games-list">
+          <% coleccion.forEach((game) => { %>
+            <li class="game-card">
+              <!-- Toda la tarjeta es un enlace al detalle: /copia/<id del juego> -->
+              <a class="game-link" href="/copia/<%= game.id %>">
+                <figure class="game-cover">
+                  <img src="<%= game.image %>" alt="Portada de <%= game.title %>">
+                  <figcaption class="game-ref">Ref. <%= String(game.id).padStart(3, '0') %></figcaption>
+                </figure>
+                <h3><%= game.title %></h3>
+                <!-- Una etiqueta por cada copia: formato y estado -->
+                <ul class="game-tags">
+                  <% game.copies.forEach((copy) => { %>
+                    <li><%= copy.format %> · <%= estados[copy.status] %></li>
+                  <% }) %>
+                </ul>
+                <p class="game-dev"><%= game.developer %></p>
+              </a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+</html>

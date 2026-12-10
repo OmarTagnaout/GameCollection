@@ -1,0 +1,109 @@
+/* CSS Copia: detalle de un videojuego y de las copias del usuario */
+section.copia{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    align-items: flex-start;
+    padding-top: 1rem;
+  
+    /* Portada */
+    figure.copia-cover{
+      margin: 0;
+      flex: 0 1 300px;
+      width: 100%;
+      max-width: 300px;
+  
+      img{
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        background: var(--background-color-surface);
+        border: 1px solid var(--border-color);
+      }
+  
+      figcaption{ margin: .6rem 0 0; }
+    }
+  
+    /* Información del juego */
+    div.copia-info{
+      flex: 1 1 340px;
+  
+      h1{ font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  
+      p.copia-desc{
+        color: var(--text-color-muted);
+        max-width: 60ch;
+      }
+
+          /* Botones de acción */
+    div.copia-acciones{
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        margin-top: 1.5rem;
+      }
+  
+      /* Etiquetas de género y año */
+      ul.copia-tags{
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .35rem;
+  
+        li{
+          font-family: var(--font-mono);
+          font-size: .75rem;
+          text-transform: uppercase;
+          letter-spacing: .05em;
+          color: var(--text-color-muted);
+          border: 1px solid var(--border-color);
+          border-radius: 2px;
+          padding: .1rem .45rem;
+        }
+      }
+  
+      /* Tabla de copias */
+      table.copia-tabla{
+        width: 100%;
+        max-width: 460px;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+  
+        caption{
+          text-align: left;
+          font-family: var(--font-display);
+          font-size: 1.3rem;
+          text-transform: uppercase;
+          letter-spacing: .02em;
+          padding-bottom: .5rem;
+        }
+  
+        th, td{
+          text-align: left;
+          padding: .7rem .5rem;
+          border-bottom: 1px solid var(--border-color);
+        }
+  
+        th{
+          font-family: var(--font-mono);
+          font-size: .75rem;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: .08em;
+          color: var(--text-color-muted);
+        }
+  
+        /* El estado siempre va en texto; el color es solo un refuerzo */
+        td.estado{
+          font-weight: 600;
+  
+          &[data-status="fine"]{ color: #7fd48a; }
+          &[data-status="damaged"]{ color: #ffd166; }
+          &[data-status="lost"]{ color: #ff8b8b; }
+        }
+      }
+    }
+  }

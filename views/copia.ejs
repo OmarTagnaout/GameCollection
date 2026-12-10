@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= game.title %> | GameCollection</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main id="contenido">
+    <!-- Detalle del juego y de las copias que tiene este usuario -->
+    <section class="copia">
+      <figure class="copia-cover">
+        <img src="<%= game.image %>" alt="Portada de <%= game.title %>">
+        <figcaption class="label">Ref. <%= String(game.id).padStart(3, '0') %></figcaption>
+      </figure>
+
+      <div class="copia-info">
+        <p class="label"><%= game.developer %></p>
+        <h1><%= game.title %></h1>
+        <ul class="copia-tags"><li><%= game.genre %></li><li><%= game.year %></li></ul>
+        <p class="copia-desc"><%= game.description %></p>
+
+        <!-- Tabla con las copias del usuario: formato y estado (siempre en texto, no solo color) -->
+        <table class="copia-tabla">
+          <caption>Tus copias de este juego</caption>
+          <thead>
+            <tr>
+              <th scope="col">Formato</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% copies.forEach((copy) => { %>
+              <tr>
+                <td><%= copy.format %></td>
+                <td class="estado" data-status="<%= copy.status %>"><%= estados[copy.status] %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+
+        <a class="btn btn-secondary" href="/coleccion">Volver a mi colección</a>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+</html>

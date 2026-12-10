@@ -1,0 +1,20 @@
+<!-- Enlace de accesibilidad para saltar la navegación -->
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- Cabecera común. El menú cambia según haya sesión iniciada o no.
+     El enlace de la página actual lo marca app.js con aria-current. -->
+<header class="header">
+  <nav class="header-navbar" aria-label="Navegación principal">
+    <a class="header-logo" href="/">Game<span>Collection</span></a>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+      <% if (session && session.logged) { %>
+        <li><a href="/coleccion">Mi colección</a></li>
+        <li><a href="/logout">Cerrar sesión</a></li>
+      <% } else { %>
+        <li><a href="/login">Iniciar sesión</a></li>
+      <% } %>
+    </ul>
+  </nav>
+</header>
