@@ -40,7 +40,7 @@ Se realiza en equipo de 2 personas y hay que poder explicar y defender todo el c
 ## Contenido
 - Usa videojuegos reales y datos realistas.
 - La interfaz está en español.
-- Las imágenes van en el campo `image` de cada juego en `games.json` (URL). Mientras no haya portadas reales, se usan imágenes de ejemplo de https://picsum.photos
+- Las imágenes van en el campo `image` de cada juego en `games.json` (URL).
 
 ## Buenas prácticas
 - Código y comentarios en español
