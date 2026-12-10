@@ -9,8 +9,7 @@ Proyecto académico de CESUR (2º DAW), realizado en equipo de 2 personas.
 ## Enlaces
 
 - **Aplicación desplegada:** https://gamecollection-x2lk.onrender.com/
-- **Vídeo demostrativo:** (añadir enlace)
-- **Repositorio:** (añadir enlace)
+
 
 > La aplicación está en el plan gratuito de Render: si lleva un rato sin usarse, la primera carga puede tardar cerca de un minuto, y las sesiones iniciadas se pierden al reiniciarse el servidor.
 
@@ -31,7 +30,7 @@ Proyecto académico de CESUR (2º DAW), realizado en equipo de 2 personas.
 
 1. Clona el repositorio:
    ```bash
-   git clone <URL-del-repositorio>
+   git clone https://github.com/OmarTagnaout/GameCollection.git
    cd GameCollection
    ```
 2. Instala las dependencias:
