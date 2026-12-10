@@ -87,6 +87,14 @@ section.games{
         color: var(--text-color-muted);
       }
 
+      /* Descripción breve del juego (portada) */
+      p.game-desc{
+        margin: .75rem 0 0;
+        font-size: .9rem;
+        color: var(--text-color-muted);
+      }
+
+
       /* Al pasar el ratón, el borde de la imagen se ilumina */
       &:hover :is(img, div.game-cover-icon){
         border-color: var(--background-color-accent);
@@ -99,4 +107,12 @@ section.games{
     font-size: .9rem;
     color: var(--text-color-muted);
   }
+}
+
+/* Tarjeta completa clicable (página de colección) */
+section.games ul.games-list li.game-card a.game-link{
+  display: block;
+  color: inherit;
+  text-decoration: none;
+      
 }

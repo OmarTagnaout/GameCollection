@@ -7,140 +7,76 @@
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
-  <!-- Enlace de accesibilidad para saltar la navegación -->
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-<!-- Cabecera con la navegación principal -->
-<header class="header">
-  <nav class="header-navbar" aria-label="Navegación principal">
-    <a class="header-logo" href="/">Game<span>Collection</span></a>
-    <ul>
-      <li><a href="/" aria-current="page">Inicio</a></li>
-      <li><a href="/contacto">Contacto</a></li>
-      <li><a href="/login">Iniciar sesión</a></li>
-    </ul>
-  </nav>
-</header>
-<main id="contenido">
+  <!-- Cabecera común -->
+  <%- include('partials/header') %>
 
-  <!-- Presentación de la aplicación + juego destacado -->
-  <section class="hero">
-    <div class="hero-text">
-      <p class="label">Catálogo personal de videojuegos</p>
-      <h1>Tu colección, ordenada como tú quieras</h1>
-      <p>GameCollection te permite registrar tus copias de videojuegos en cualquier formato
-         (físico o digital), consultar su estado y acceder a los detalles de cada una.
-         Cada usuario ve únicamente sus propias copias.</p>
-      <div class="hero-actions">
-        <a class="btn" href="/login">Iniciar sesión</a>
-        <a class="btn btn-secondary" href="/contacto">Contacto</a>
+  <main id="contenido">
+
+    <!-- "games" lo envía la ruta GET /. El primer juego es el destacado -->
+    <% const destacado = games[0] %>
+
+    <!-- Presentación de la aplicación + juego destacado -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="label">Catálogo personal de videojuegos</p>
+        <h1>Tu colección, ordenada como tú quieras</h1>
+        <p>GameCollection te permite registrar tus copias de videojuegos en cualquier formato
+           (físico o digital), consultar su estado y acceder a los detalles de cada una.
+           Cada usuario ve únicamente sus propias copias.</p>
+        <div class="hero-actions">
+          <!-- El botón principal cambia si ya hay sesión -->
+          <% if (session && session.logged) { %>
+            <a class="btn" href="/coleccion">Ir a mi colección</a>
+          <% } else { %>
+            <a class="btn" href="/login">Iniciar sesión</a>
+          <% } %>
+          <a class="btn btn-secondary" href="/contacto">Contacto</a>
+        </div>
       </div>
-    </div>
-    <figure class="hero-cover">
-      <!-- Icono provisionales, la idea final es añadir una imagen de la portada del juego destacado -->
-      <div class="hero-cover-icon" aria-hidden="true">🎨</div>
-      <figcaption class="label">Destacado · Ref. 001</figcaption>
-    </figure>
-  </section>
+      <figure class="hero-cover">
+        <img src="<%= destacado.image %>" alt="Portada de <%= destacado.title %>">
+        <figcaption class="label">Destacado · Ref. <%= String(destacado.id).padStart(3, '0') %></figcaption>
+      </figure>
+    </section>
 
-  <!-- Pasos de uso -->
-  <section class="steps" aria-labelledby="como-funciona">
-    <h2 id="como-funciona" class="section-title">¿Cómo funciona?</h2>
-    <ol>
-      <li><strong>Inicia sesión</strong> con tu usuario y contraseña.</li>
-      <li><strong>Consulta tu colección</strong> de copias.</li>
-      <li><strong>Accede al detalle</strong> de cada juego: estado, formato y datos.</li>
-    </ol>
-  </section>
+    <!-- Pasos de uso -->
+    <section class="steps" aria-labelledby="como-funciona">
+      <h2 id="como-funciona" class="section-title">¿Cómo funciona?</h2>
+      <ol>
+        <li><strong>Inicia sesión</strong> con tu usuario y contraseña.</li>
+        <li><strong>Consulta tu colección</strong> de copias.</li>
+        <li><strong>Accede al detalle</strong> de cada juego: estado, formato y datos.</li>
+      </ol>
+    </section>
 
-  <!-- Catálogo ilustrativo de videojuegos recientes -->
-  <section class="games" aria-labelledby="recientes">
-    <h2 id="recientes" class="section-title">Videojuegos recientes</h2>
-    <ul class="games-list">
+    <!-- Catálogo de videojuegos recientes (generado desde games.json) -->
+    <section class="games" aria-labelledby="recientes">
+      <h2 id="recientes" class="section-title">Videojuegos recientes</h2>
+      <ul class="games-list">
+        <% games.forEach((game) => { %>
+          <li class="game-card">
+            <!-- Toda la tarjeta es un enlace a la ficha pública del juego: /juego/<id> -->
+            <a class="game-link" href="/juego/<%= game.id %>">
+              <figure class="game-cover">
+                <img src="<%= game.image %>" alt="Portada de <%= game.title %>">
+                <figcaption class="game-ref">Ref. <%= String(game.id).padStart(3, '0') %></figcaption>
+              </figure>
+              <h3><%= game.title %></h3>
+              <ul class="game-tags"><li><%= game.genre %></li><li><%= game.year %></li></ul>
+              <p class="game-dev"><%= game.developer %></p>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+      <% if (!(session && session.logged)) { %>
+        <p class="games-note">Listado ilustrativo. Inicia sesión para ver tu colección.</p>
+      <% } %>
+    </section>
 
-      <li class="game-card">
-        <figure class="game-cover">
-          <div class="game-cover-icon" aria-hidden="true">🎨</div>
-          <figcaption class="game-ref">Ref. 001</figcaption>
-        </figure>
-        <h3>Clair Obscur: Expedition 33</h3>
-        <ul class="game-tags"><li>RPG</li><li>2025</li></ul>
-        <p class="game-dev">Sandfall Interactive</p>
-      </li>
+  </main>
 
-      <li class="game-card">
-        <figure class="game-cover">
-          <div class="game-cover-icon" aria-hidden="true">🪡</div>
-          <figcaption class="game-ref">Ref. 002</figcaption>
-        </figure>
-        <h3>Hollow Knight: Silksong</h3>
-        <ul class="game-tags"><li>Metroidvania</li><li>2025</li></ul>
-        <p class="game-dev">Team Cherry</p>
-      </li>
-
-      <li class="game-card">
-        <figure class="game-cover">
-          <div class="game-cover-icon" aria-hidden="true">🔥</div>
-          <figcaption class="game-ref">Ref. 003</figcaption>
-        </figure>
-        <h3>Hades II</h3>
-        <ul class="game-tags"><li>Roguelike</li><li>2025</li></ul>
-        <p class="game-dev">Supergiant Games</p>
-      </li>
-
-      <li class="game-card">
-        <figure class="game-cover">
-          <div class="game-cover-icon" aria-hidden="true">🗻</div>
-          <figcaption class="game-ref">Ref. 004</figcaption>
-        </figure>
-        <h3>Ghost of Yōtei</h3>
-        <ul class="game-tags"><li>Acción</li><li>2025</li></ul>
-        <p class="game-dev">Sucker Punch Productions</p>
-      </li>
-
-      <li class="game-card">
-        <figure class="game-cover">
-          <div class="game-cover-icon" aria-hidden="true">🌗</div>
-          <figcaption class="game-ref">Ref. 005</figcaption>
-        </figure>
-        <h3>Split Fiction</h3>
-        <ul class="game-tags"><li>Cooperativo</li><li>2025</li></ul>
-        <p class="game-dev">Hazelight Studios</p>
-      </li>
-
-      <li class="game-card">
-        <figure class="game-cover">
-          <div class="game-cover-icon" aria-hidden="true">🏰</div>
-          <figcaption class="game-ref">Ref. 006</figcaption>
-        </figure>
-        <h3>Kingdom Come: Deliverance II</h3>
-        <ul class="game-tags"><li>RPG</li><li>2025</li></ul>
-        <p class="game-dev">Warhorse Studios</p>
-      </li>
-
-    </ul>
-    <p class="games-note">Listado ilustrativo. Inicia sesión para ver tu colección.</p>
-  </section>
-
-</main>
-
-  <!-- Pie de página -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-inner-col">
-        <h4>GameCollection</h4>
-        <p>Gestiona tu colección de videojuegos, sea cual sea su formato.</p>
-      </div>
-      <div class="footer-inner-col">
-        <h4>Navegación</h4>
-        <ul>
-          <li><a href="/">Inicio</a></li>
-          <li><a href="/login">Iniciar sesión</a></li>
-          <li><a href="/contacto">Contacto</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-copy">© 2026 GameCollection · Proyecto académico CESUR</p>
-  </footer>
+  <!-- Pie de página común -->
+  <%- include('partials/footer') %>
 
   <script src="/javascripts/app.js"></script>
 </body>

@@ -28,23 +28,17 @@ const has_empty_fields = (form) => {
     // Convertimos la lista a array y comprobamos si alguno está vacío
     return [...required_fields].some((field) => !field.value.trim())
 }
-
 // ---------- Formulario de login ----------
 // El "?." evita errores en las páginas donde este formulario no existe
 login_form?.addEventListener("submit", (event) => {
-    // Evita que el navegador envíe el formulario y recargue la página
-    event.preventDefault()
-    console.log("Login enviado")
-
-    // Si falta algún dato, avisamos y salimos
-    if (has_empty_fields(login_form)) {
-        show_message("Por favor, rellena usuario y contraseña.", "error")
-        return
-    }
-    // Simulación: todavía no hay backend (llegará en la Entrega 2)
-    show_message("Simulación: inicio de sesión correcto. El backend se conectará en la Entrega 2.", "ok")
+  // Si falta algún dato, no enviamos el formulario y avisamos al usuario
+  if (has_empty_fields(login_form)) {
+      event.preventDefault()
+      show_message("Por favor, rellena usuario y contraseña.", "error")
+  }
+  // Si está todo relleno, no hacemos nada: el navegador envía el formulario
+  // por POST a /login y el servidor comprueba las credenciales con users.json
 })
-
 // ---------- Formulario de contacto ----------
 contact_form?.addEventListener("submit", (event) => {
     event.preventDefault()

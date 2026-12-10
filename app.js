@@ -4,6 +4,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var session = require('express-session');
 
 // Importamos las rutas de las páginas
 var indexRouter = require('./routes/index');
@@ -22,6 +23,20 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 // Archivos estáticos: CSS, JS del navegador e imágenes
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Configuración de sesiones
+app.use(session({
+  // Clave para firmar la cookie de sesión (en producción, mejor desde una variable de entorno)
+  secret: process.env.SESSION_SECRET || 'gamecollection-clave-de-desarrollo',
+  resave: false,
+  saveUninitialized: false
+}));
+
+// Hace que la sesión esté disponible en todas las vistas EJS
+app.use(function(req, res, next) {
+  res.locals.session = req.session;
+  next();
+});
 
 // Rutas de la aplicación
 app.use('/', indexRouter);
